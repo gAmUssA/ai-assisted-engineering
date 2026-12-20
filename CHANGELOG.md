@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-20
+
+- Add four joint recordings from Devoxx Belgium, IntelliJ IDEA Conf, JNation and J-Spring 2026. Feature the Devoxx workshop and retain all prior recordings under All speakers.
+- Show event names, runtimes and speaker credits. Link to the presenters’ notes and provide keyboard playback controls and direct YouTube links.
+- Separate past events from upcoming dates and refresh the speakers’ links.
+- Generate the gallery from reviewed recording metadata and the URL list. [ADR 0001](docs/adr/0001-recording-metadata.md) describes the offline build and optional YouTube lookup.
+
 ## 2026-09-28
 
 - Add repository-wide website development, content, validation, and deployment instructions in `AGENTS.md`, including Bun migration drift and the current Pages workflow.

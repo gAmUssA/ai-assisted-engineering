@@ -1,226 +1,40 @@
-# 🚀 AI-Assisted Engineering Landing Page
+# AI-Assisted Engineering
 
-A modern, responsive landing page showcasing AI-powered development tools and video tutorials. Built with vanilla HTML, CSS, and JavaScript for optimal performance and easy deployment to GitHub Pages.
+[AI-Assisted Engineering](https://ai-assisted.engineering/) collects live coding sessions by Viktor Gamov and Baruch Sadogursky. The homepage features one workshop and opens the gallery on their joint talks. Select **All speakers** for solo talks and sessions with other presenters.
 
-## ✨ Features
+## Running the site
 
-- **Modern Design**: Sleek, dark theme with gradient accents and smooth animations
-- **Responsive Layout**: Mobile-first design that works on all devices
-- **Video Gallery**: Configurable YouTube video showcase with modal playback
-- **Smooth Scrolling**: Enhanced navigation with smooth scroll effects
-- **Performance Optimized**: Fast loading with lazy loading and optimized assets
-- **SEO Ready**: Proper meta tags and structured markup
+The site uses plain HTML, CSS and JavaScript. The checked-in gallery works without a build or API key. From the repository root, start a local server and open [localhost:8000](http://localhost:8000/).
 
-## 🛠️ Tech Stack
-
-- **HTML5**: Semantic markup with accessibility features
-- **CSS3**: Modern styling with CSS Grid, Flexbox, and animations
-- **Vanilla JavaScript**: No frameworks, pure performance
-- **YouTube API**: Embedded video integration
-
-## 📁 Project Structure
-
-```
-ai-assisted-engineering/
-├── index.html          # Main landing page
-├── styles.css          # All styling and responsive design
-├── script.js           # Interactive functionality
-├── config.js           # Video configuration (easily editable)
-├── README.md           # This file
-├── .github/
-│   └── workflows/
-│       └── deploy.yml  # GitHub Actions deployment
-└── CNAME               # Custom domain configuration (optional)
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-## 🎥 Video Configuration
+Alternatively, `make serve` prefers Bun’s `bun x http-server` and can download that package. Use HTTP for the preview so YouTube receives a referring origin.
 
-To update the video gallery, edit the `config.js` file:
+## Updating recordings
 
-```javascript
-const videoConfig = [
-    {
-        id: "YOUR_YOUTUBE_VIDEO_ID",           // YouTube video ID from URL
-        title: "Your Video Title",             // Display title
-        description: "Video description...",   // Brief description
-        thumbnail: "https://img.youtube.com/vi/YOUR_VIDEO_ID/maxresdefault.jpg"
-    },
-    // Add more videos...
-];
-```
+1. Check the event and presenters in [Viktor’s talks](https://speaking.gamov.io/) and [Baruch’s talks](https://speaking.jbaru.ch/). Verify that the video plays and matches that session. Prefer a standalone recording over a whole conference stream. Keep a single upload per session.
+2. Add one YouTube URL to `urls.txt`. Lines beginning with `#` are comments.
+3. Copy an entry in [recordings.json](recordings.json) under the new video’s ID. Include the title, event with year, full speaker names, a short description, duration in seconds and the YouTube publication time in UTC. Link `notes` to the relevant speaker’s talk page when available.
+4. Run `make config` with Bun and inspect the generated `config.js`. Commit it with the inputs. A build with a reviewed entry for every URL runs offline.
 
-### How to get YouTube Video ID:
-From a YouTube URL like `https://www.youtube.com/watch?v=dQw4w9WgXcQ`, the video ID is `dQw4w9WgXcQ`.
+To change the feature, set `hero.featuredId` in `site-config.js` to a joint talk. Update the corresponding content, fallback links and social preview images in `index.html`. The featured recording stays above the filters and appears only once.
 
-## 🚀 Local Development
+The [optional YouTube API lookup](docs/YOUTUBE_API_SETUP.md) can fill basic fields for an unreviewed URL. Such recordings appear under **All speakers** until a maintainer verifies the credits. [ADR 0001](docs/adr/0001-recording-metadata.md) explains the data model.
 
-### Prerequisites
+## Other content
 
-Install Bun (fast JavaScript runtime):
+- Edit speaker profiles, navigation and the preview count in `site-config.js`.
+- Edit conference links, locations and dates in `events-config.js`. Use `endDate` for multi-day events. Past events appear newest first.
+- Keep the initial page, share previews and fallback text in `index.html` in sync with the runtime content. Colors, typography and responsive layouts live in `styles.css`.
 
-```bash
-# macOS, Linux, WSL
-curl -fsSL https://bun.sh/install | bash
+## Validation and deployment
 
-# Or with Homebrew on macOS
-brew install bun
-```
+Run `make test` for core checks and `make test-all` for all seven suites. The full runner currently starts its child suites with Node. Use `make test-api` for the API suite and `make test-pbt` for description properties. Live API access depends on `YOUTUBE_API_KEY`.
 
-### Running Locally
+Before opening a pull request, check playback, both filters, talk notes and keyboard navigation at desktop and phone widths. Verify the direct links with JavaScript disabled. The [repository guide](AGENTS.md) covers validation and the [Pages deployment](docs/GITHUB_ACTIONS_SETUP.md) from `main`.
 
-1. **Clone or download** the project files
-2. **Open** `index.html` in your browser, or
-3. **Serve locally** using a simple HTTP server:
+## License
 
-```bash
-# Using Bun (recommended)
-bun x http-server
-
-# Or using Python 3 (fallback)
-python -m http.server 8000
-
-# Or using PHP
-php -S localhost:8000
-```
-
-4. **Visit** `http://localhost:8000` in your browser
-
-## 📦 Deployment to GitHub Pages
-
-### Method 1: GitHub Actions (Recommended)
-
-1. **Create a new repository** on GitHub
-2. **Push your code** to the repository:
-```bash
-git init
-git add .
-git commit -m "Initial commit: AI-assisted engineering landing page"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
-git push -u origin main
-```
-
-3. **Enable GitHub Pages**:
-   - Go to repository Settings → Pages
-   - Source: "GitHub Actions"
-   - The deployment workflow will run automatically
-
-4. **Access your site** at: `https://YOUR_USERNAME.github.io/YOUR_REPO/`
-
-### Method 2: Direct Deployment
-
-1. **Push code** to your repository
-2. **Go to Settings** → Pages
-3. **Select source**: "Deploy from a branch"
-4. **Choose branch**: `main` and folder `/ (root)`
-5. **Save** and wait for deployment
-
-## 🎨 Customization
-
-### Colors and Branding
-Edit the CSS custom properties in `styles.css`:
-
-```css
-:root {
-    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    --background-dark: #0a0a0a;
-    --text-primary: #ffffff;
-    --text-secondary: #b3b3b3;
-}
-```
-
-### Content Updates
-- **Hero section**: Edit text in `index.html` hero section
-- **About section**: Update features and descriptions
-- **Footer**: Add your contact information or social links
-
-### Adding More Videos
-Simply add more objects to the `videoConfig` array in `config.js`. The layout will automatically adjust.
-
-## 🔧 Advanced Configuration
-
-### Custom Domain
-1. Add a `CNAME` file with your domain name
-2. Configure DNS settings with your domain provider
-3. Update GitHub Pages settings to use custom domain
-
-### Analytics Integration
-Add Google Analytics or other tracking by including the script in `index.html`:
-
-```html
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'GA_MEASUREMENT_ID');
-</script>
-```
-
-## 🐛 Troubleshooting
-
-### Bun Installation Issues
-
-If you're migrating from Node.js or having trouble installing Bun:
-
-**Installation:**
-```bash
-# macOS, Linux, WSL
-curl -fsSL https://bun.sh/install | bash
-
-# Homebrew on macOS
-brew install bun
-
-# Verify installation
-bun --version
-```
-
-**Common Issues:**
-- If `bun` command not found after installation, restart your terminal or add to PATH
-- Bun requires macOS 10.15+, Linux kernel 5.1+, or Windows via WSL
-- For Windows users: Install WSL first, then install Bun in WSL
-
-**For Existing Contributors:**
-- This project has migrated from Node.js to Bun for improved performance
-- All `node` commands have been replaced with `bun`
-- Update your local setup by installing Bun (see above)
-- All existing JavaScript files work without modification
-
-### Videos Not Loading
-
-- Check that YouTube video IDs are correct
-- Ensure videos are public and embeddable
-- Verify thumbnail URLs are accessible
-
-### Deployment Issues
-
-- Check that all files are committed and pushed
-- Verify GitHub Pages is enabled in repository settings
-- Check GitHub Actions tab for deployment status
-
-### Performance Issues
-
-- Optimize images before adding them
-- Consider using a CDN for better global performance
-- Enable browser caching with proper headers
-
-## 📱 Browser Support
-
-- ✅ Chrome (latest)
-- ✅ Firefox (latest)
-- ✅ Safari (latest)
-- ✅ Edge (latest)
-- ✅ Mobile browsers (iOS Safari, Chrome Mobile)
-
-## 🤝 Contributing
-
-Feel free to submit issues and enhancement requests!
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-**Built with ❤️ for the AI development community**
+This project is available under the MIT License.

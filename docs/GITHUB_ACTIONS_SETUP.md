@@ -1,159 +1,28 @@
-# GitHub Actions Setup for YouTube Data API v3
+# GitHub Pages and the recording catalog
 
-This guide explains how to configure GitHub Actions to automatically generate video configurations using the YouTube Data API v3 during deployment.
+The [deployment workflow](../.github/workflows/deploy.yml) runs on pushes to `main` and supports manual dispatch. GitHub Pages also builds from the root of `main`. Both paths use the files committed to the repository.
 
-## Overview
+## Before opening a pull request
 
-The GitHub Actions workflow automatically:
-- ✅ **Checks for existing video configuration**
-- ✅ **Generates fresh metadata** from YouTube Data API v3 if needed
-- ✅ **Handles API key securely** through repository secrets
-- ✅ **Provides graceful fallbacks** if API is unavailable
-- ✅ **Deploys successfully** regardless of API status
+1. Update the [recording inputs](../README.md#updating-recordings) and run `make config` locally.
+2. Check the generated changes, run `make test-all` and preview the recordings.
+3. Commit `config.js` with `urls.txt` and `recordings.json`. The workflow reuses an existing configuration with video data. It does not compare timestamps or refresh old entries.
 
-## Required Setup
+## YouTube credentials
 
-### 1. Add YouTube API Key to Repository Secrets
+The build runs the core tests. A configured `YOUTUBE_API_KEY` repository secret also enables the YouTube integration suite. To provision it when needed, use the repository’s **Settings** under **Secrets and variables**, then **Actions**. See the [API setup guide](YOUTUBE_API_SETUP.md) for key restrictions.
 
-1. **Navigate to your GitHub repository**
-2. **Go to Settings** → **Secrets and variables** → **Actions**
-3. **Click "New repository secret"**
-4. **Create the secret**:
-   - **Name**: `YOUTUBE_API_KEY`
-   - **Value**: Your YouTube Data API v3 key (from Google Cloud Console)
-5. **Click "Add secret"**
+The workflow includes a recovery step for a missing gallery. It tries the generator with a key and otherwise writes placeholder data. Core checks may fail before that step. Always ship the generated file and verify the deployed recordings.
 
-### 2. Verify Workflow File
+## After merging
 
-Ensure `.github/workflows/deploy.yml` exists and contains the updated workflow that:
-- Uses `YOUTUBE_API_KEY` from secrets
-- Calls `bun generate-video-config.js` with the API key
-- Provides fallback behavior if API key is missing
+Find all runs belonging to the merge commit.
 
-## Workflow Behavior
-
-### With API Key (Recommended) ✅
-
-```bash
-🔑 YouTube API key found, using YouTube Data API v3...
-🔄 Generating video configuration from urls.txt...
-✅ Successfully generated config.js with 12 videos
+```sh
+gh run list --repo github.com/gAmUssA/ai-assisted-engineering --commit <merge-sha>
+gh run watch <run-id> --repo github.com/gAmUssA/ai-assisted-engineering --exit-status
 ```
 
-**Results:**
-- Real video descriptions from YouTube
-- Proper chronological sorting (newest first)
-- Automatic "new" video marking
-- High-quality thumbnails
-- Reliable metadata
+Watch each relevant run through completion. On failure, inspect the failed steps and fix the cause on a branch. Keep credentials out of shared logs.
 
-### Without API Key (Fallback) ⚠️
-
-```bash
-⚠️ No YouTube API key found in secrets
-💡 Please add YOUTUBE_API_KEY to repository secrets
-🔄 Creating fallback config with placeholder data...
-```
-
-**Results:**
-- Placeholder video configuration
-- Site deploys successfully
-- Clear error message for users
-- Instructions to add API key
-
-## Security Features
-
-- 🔒 **API keys are encrypted** in GitHub repository secrets
-- 🔒 **Not visible in workflow logs** or to repository viewers
-- 🔒 **Only accessible during workflow execution**
-- 🔒 **Separate from local development** (.env file)
-
-## Troubleshooting
-
-### "No YouTube API key found in secrets"
-
-**Problem:** The workflow can't find the API key in repository secrets.
-
-**Solution:**
-1. Verify the secret name is exactly `YOUTUBE_API_KEY`
-2. Check that you added it to the correct repository
-3. Ensure you have admin access to the repository
-
-### "YouTube API Error: quota exceeded"
-
-**Problem:** The API key has exceeded its daily quota.
-
-**Solutions:**
-1. **Wait for quota reset** (daily at midnight Pacific Time)
-2. **Request quota increase** in Google Cloud Console
-3. **Use a different API key** if available
-4. **Workflow will use fallback** and deploy successfully
-
-### "Failed to generate config.js with API"
-
-**Problem:** API call failed for other reasons.
-
-**Check:**
-1. API key is valid and not expired
-2. YouTube Data API v3 is enabled in Google Cloud Console
-3. No billing issues with Google Cloud account
-4. Network connectivity (rare in GitHub Actions)
-
-### Workflow Still Uses Old Approach
-
-**Problem:** Deployment doesn't use the new YouTube Data API v3.
-
-**Solution:**
-1. Ensure `.github/workflows/deploy.yml` is updated
-2. Check that `generate-video-config.js` is the new version
-3. Verify the workflow file is in the main branch
-
-## Manual Testing
-
-You can test the API integration locally:
-
-```bash
-# Set your API key
-export YOUTUBE_API_KEY="your-api-key-here"
-
-# Test single video
-bun test-single-video.js
-
-# Generate full config
-bun generate-video-config.js
-```
-
-## Monitoring
-
-### Successful Deployment
-
-Look for these indicators in GitHub Actions logs:
-- ✅ "Successfully generated config.js with X videos"
-- ✅ Video titles and dates shown in logs
-- ✅ "Deploy to GitHub Pages" completes successfully
-
-### API Issues
-
-Watch for these warnings:
-- ⚠️ "No YouTube API key found in secrets"
-- ❌ "YouTube API Error: quota exceeded"
-- ⚠️ "Created fallback config - site will deploy but videos won't work properly"
-
-## Best Practices
-
-1. **Monitor API Usage**: Check Google Cloud Console for quota usage
-2. **Keep API Key Secure**: Never commit API keys to code
-3. **Test Locally First**: Verify API key works before adding to secrets
-4. **Regular Updates**: Regenerate config periodically for fresh metadata
-5. **Backup Strategy**: Keep a working config.js in the repository as fallback
-
-## Migration from Old Approach
-
-If you're migrating from the web scraping approach:
-
-1. ✅ **Update workflow file** (already done)
-2. ✅ **Add API key to secrets** (follow steps above)
-3. ✅ **Test deployment** (push to main branch)
-4. ✅ **Verify video metadata** (check deployed site)
-
-The new approach is much more reliable and provides better video metadata than the previous web scraping method.
+The post-deploy job checks the source tree. Open [the live site](https://ai-assisted.engineering/) separately and check the hero, speaker filters, added recordings, notes and YouTube playback. The [repository guide](../AGENTS.md#deploy-and-verify) covers production checks and rollback.
