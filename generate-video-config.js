@@ -1,10 +1,5 @@
 #!/usr/bin/env node
 
-/**
- * YouTube Video Configuration Generator
- * Automatically generates video config from YouTube URLs using YouTube Data API v3
- */
-
 const fs = require('fs');
 const https = require('https');
 const path = require('path');
@@ -57,18 +52,22 @@ function getYouTubeApiKey() {
 
 // Extract YouTube video ID from various URL formats
 function extractVideoId(url) {
-    const patterns = [
-        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/,
-        /youtube\.com\/watch\?.*v=([^&\n?#]+)/
-    ];
-    
-    for (const pattern of patterns) {
-        const match = url.match(pattern);
-        if (match) {
-            return match[1];
-        }
+    let parsed;
+    try {
+        parsed = new URL(url);
+    } catch {
+        return null;
     }
-    return null;
+    if (!['http:', 'https:'].includes(parsed.protocol)) return null;
+    const host = parsed.hostname.replace(/^www\./, '');
+    const path = parsed.pathname.split('&')[0].replace(/\/$/, '');
+    let id;
+    if (host === 'youtu.be') {
+        id = path.slice(1);
+    } else if (host === 'youtube.com' || host === 'm.youtube.com') {
+        id = path === '/watch' ? parsed.searchParams.get('v') : path.match(/^\/(?:embed|live|shorts)\/([^/]+)$/)?.[1];
+    }
+    return /^[\w-]{11}$/.test(id) ? id : null;
 }
 
 // Fetch video metadata from YouTube Data API v3
@@ -141,132 +140,71 @@ async function fetchVideoMetadata(videoId, apiKey) {
 
 // Parse URLs file and extract video information
 function parseUrlsFile(filePath) {
-    try {
-        const content = fs.readFileSync(filePath, 'utf8');
-        const lines = content.split('\n');
-        const videos = [];
-        
-        for (const line of lines) {
-            const trimmed = line.trim();
-            
-            // Skip comments and empty lines
-            if (trimmed.startsWith('#') || !trimmed) {
-                continue;
-            }
-            
-            const videoId = extractVideoId(trimmed);
-            if (videoId) {
-                videos.push({
-                    id: videoId,
-                    url: trimmed
-                });
-            }
-        }
-        
-        return videos;
-    } catch (error) {
-        console.error('Error reading URLs file:', error.message);
-        return [];
+    const lines = fs.readFileSync(filePath, 'utf8').split('\n');
+    const videos = [];
+    for (const [index, line] of lines.entries()) {
+        const url = line.trim();
+        if (!url || url.startsWith('#')) continue;
+        const id = extractVideoId(url);
+        if (!id) throw new Error(`Invalid YouTube URL at ${filePath} line ${index + 1}`);
+        videos.push({ id, url });
     }
+    return videos;
 }
 
-// Generate video configuration with metadata from YouTube Data API v3
+function curatedRecording(id, recording) {
+    const { title, event, description, speakers, publishDate, duration, notes } = recording;
+    const hasText = value => typeof value === 'string' && value.trim().length > 0;
+    if (![title, event, description].every(hasText) ||
+        !Array.isArray(speakers) || !speakers.length || !speakers.every(hasText) ||
+        !Number.isInteger(duration) || duration <= 0 || !hasText(publishDate) || !Number.isFinite(Date.parse(publishDate)) ||
+        (notes !== undefined && !/^https:\/\/speaking\.(gamov\.io|jbaru\.ch)\/talks\/[\w-]+\/$/.test(notes))) {
+        throw new Error(`Check the title, event, description, speakers, duration, publishDate and notes for ${id} in recordings.json`);
+    }
+    return {
+        id, title, event, speakers, description, notes, duration, publishDate,
+        thumbnail: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
+    };
+}
+
 async function generateVideoConfig() {
-    console.log('🎬 Generating video configuration with YouTube Data API v3...\n');
-    
     const apiKey = getYouTubeApiKey();
-    if (!apiKey) {
-        console.error('❌ YouTube API key is required!');
-        console.log('💡 Set your API key using one of these methods:');
-        console.log('   • Environment variable: export YOUTUBE_API_KEY="your-api-key"');
-        console.log('   • Command line argument: bun generate-video-config.js --api-key=your-api-key');
-        console.log('   • Get your API key at: https://console.developers.google.com/');
-        process.exit(1);
-    }
-    
+    const recordings = JSON.parse(fs.readFileSync('./recordings.json', 'utf8'));
     const videos = parseUrlsFile('./urls.txt');
-    
     if (videos.length === 0) {
-        console.log('❌ No valid YouTube URLs found in urls.txt');
-        return;
+        throw new Error('Add at least one YouTube URL to urls.txt');
     }
-    
-    console.log(`📹 Found ${videos.length} videos to process:`);
-    videos.forEach((video, index) => {
-        console.log(`   ${index + 1}. ${video.id}`);
-    });
-    console.log();
-    
+    if (new Set(videos.map(video => video.id)).size !== videos.length) {
+        throw new Error('Remove duplicate YouTube IDs from urls.txt');
+    }
+
     const videoConfig = [];
-    
-    for (let i = 0; i < videos.length; i++) {
-        const video = videos[i];
-        console.log(`🔄 Fetching metadata for video ${i + 1}/${videos.length}: ${video.id}`);
-        
-        try {
-            const metadata = await fetchVideoMetadata(video.id, apiKey);
-            
-            videoConfig.push({
-                id: video.id,
-                title: metadata.title,
-                description: metadata.description,
-                thumbnail: metadata.thumbnail,
-                publishDate: metadata.publishDate
-            });
-            
-            console.log(`✅ ${metadata.title}${metadata.publishDate ? ' (' + metadata.publishDate.split('T')[0] + ')' : ''}`);
-            
-            // Add delay to avoid rate limiting
-            if (i < videos.length - 1) {
-                await new Promise(resolve => setTimeout(resolve, 100));
-            }
-        } catch (error) {
-            console.error(`❌ Error processing ${video.id}:`, error.message);
-            
-            // Add fallback entry for failed videos
-            videoConfig.push({
-                id: video.id,
-                title: 'Video Title Unavailable',
-                description: 'Video content available on YouTube. Click to watch.',
-                thumbnail: `https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`,
-                publishDate: null
-            });
+    for (const { id } of videos) {
+        if (Object.hasOwn(recordings, id)) {
+            videoConfig.push(curatedRecording(id, recordings[id]));
+            continue;
         }
-    }
-    
-    // Sort videos by publish date (most recent first)
-    videoConfig.sort((a, b) => {
-        if (!a.publishDate) return 1;
-        if (!b.publishDate) return -1;
-        return new Date(b.publishDate) - new Date(a.publishDate);
-    });
-    
-    // Mark the 3 most recent videos as new
-    console.log('\n🆕 Marking the 3 most recent videos as new:');
-    let newCount = 0;
-    for (let i = 0; i < videoConfig.length && newCount < 3; i++) {
-        if (videoConfig[i].publishDate) {
-            videoConfig[i].isNew = true;
-            newCount++;
-            console.log(`   ${newCount}. ${videoConfig[i].title} (${videoConfig[i].publishDate.split('T')[0]})`);
+        if (!apiKey) {
+            throw new Error(`Add ${id} to recordings.json or set YOUTUBE_API_KEY to fetch its metadata`);
         }
+        const { title, description, thumbnail, publishDate } = await fetchVideoMetadata(id, apiKey);
+        videoConfig.push({ id, title, description, thumbnail, publishDate });
     }
-    
-    // Remove publishDate from final config (we only needed it for sorting)
-    videoConfig.forEach(video => {
+
+    const published = video => video.publishDate ? Date.parse(video.publishDate) : -Infinity;
+    videoConfig.sort((a, b) => published(b) - published(a));
+    videoConfig.forEach((video, index) => {
+        if (index < 3 && video.publishDate) video.isNew = true;
         delete video.publishDate;
     });
-    
-    // Generate JavaScript config file
-    const configContent = `// Video Configuration
-// Generated automatically from YouTube URLs using YouTube Data API v3
-// Add your YouTube video IDs and details here
+
+    const configContent = `// Generated by make config from urls.txt and recordings.json.
 const videoConfig = ${JSON.stringify(videoConfig, null, 4)};
 
-// Export for use in other scripts
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = videoConfig;
-}`;
+}
+`;
     
     // Write to config.js
     fs.writeFileSync('./config.js', configContent);

@@ -1,8 +1,25 @@
-#RoboCoders Jfokus 2026
-https://youtu.be/dBJMFOT4yGc?si=wfRH2gsjz2ZLKPyt
+# RoboCoders, IntelliJ IDEA Conf 2026. JetBrains published this session separately from the day two stream.
+# https://speaking.jbaru.ch/talks/ideaconf-2026-robocoders/
+https://youtu.be/r2VkVftW7OE
+
+# Codepocalypse Now, Devoxx Belgium 2026
+# https://speaking.gamov.io/talks/2026-10-05-devoxx-belgium-codepocalypse-now-langchain4j-jetbrains-koog/
+# https://speaking.jbaru.ch/talks/devoxx-be-2026-codepocalypse/
+https://youtu.be/bFeRhxfqBeU
+
+# RoboCoders workshop, JNation 2026
+# https://speaking.jbaru.ch/talks/2026-05-26-jnation-2026-robocoders-judgment-day/
+https://youtu.be/migW5rSy98s
+
+# RoboCoders, J-Spring 2026, published in the NLJUG conference playlist
+# https://speaking.jbaru.ch/talks/jspring-2026-robocoders/
+https://youtu.be/FK4UIHD_IM0
+
+# RoboCoders, Jfokus 2026
+https://youtu.be/dBJMFOT4yGc
 
 #IIC, Vaadin Cruise
-https://youtu.be/aLaT1NcB9GY?si=orjEL2wgYE5sBlH5/
+https://youtu.be/aLaT1NcB9GY
 
 #IIC, Ai by the Bay
 https://youtu.be/vXdT-KGxz-E
@@ -23,8 +40,7 @@ https://youtu.be/dwNQHgQQCgs
 https://youtu.be/iWRaeqeQZF0
 
 # Viktor at AgentCon 2025 in San Francisco
-# commented until good thumbnail is available
-https://youtu.be/nTC00iE3aNs?si=zkaKlI-GgQGgklT0
+https://youtu.be/nTC00iE3aNs
 
 # Robocoders, Devoxx Poland
 https://youtu.be/u6dWLYQHpkg
@@ -32,10 +48,10 @@ https://youtu.be/u6dWLYQHpkg
 # Robocoders, AI Fokus 2025
 https://youtu.be/5q_LQNMIvqY
 
-# Codepocalyse, Utchect 2025
+# Codepocalypse Now, J-Spring 2025 in Utrecht
 https://youtu.be/w35WrPfZYxA
 
-# Codepocalyse, Paris 2025
+# Codepocalypse Now, Devoxx France 2025
 https://youtu.be/lkMhqEyjfXs
 
 # Codepocalypse Now: LangChain4j vs. Spring AI | Dev2Next 2025
@@ -66,11 +82,11 @@ https://youtu.be/M5AXc8iNY9Y
 https://youtu.be/3l8q2aeQJCE
 
 # Prompt-Test-Code: A New Productivity Boost for Developers | Devoxx Poland 2025
-# Skipped: YouTube title is "IIC talk Demo" — reinstate if source title is fixed
+# Skipped while the YouTube title is "IIC talk Demo"
 # https://youtu.be/wb2C2ju_xRg
 
 # Prompt-Driven Development: Aligning Ideas, Tests, and Code | IJ Conference 2025
-# Skipped: YouTube title is "Prompt-Driven-Development: Windsurf Demo" — reinstate if source title is fixed
+# Skipped while the YouTube title is "Prompt-Driven-Development: Windsurf Demo"
 # https://youtu.be/_k0FW9hEn9I
 
 # The Missing Protocol: How MCP Bridges LLMs and Data Streams | Lisbon Kafka Meetup 2026
@@ -97,18 +113,18 @@ https://youtu.be/POQRgUmTtGQ
 # Building Schema Registry Claude Skill | #SkillClinic (livestream)
 https://youtu.be/DrQ6J0ntrxo
 
-# RoboCoders: Judgment Day — WeAreDevelopers North America 2026 (September 24)
+# RoboCoders: Judgment Day at WeAreDevelopers North America 2026 (September 24)
 # Source: https://speaking.gamov.io/talks/2026-09-24-wearedevelopers-congress-north-robocoders-judgment-day/
 https://youtu.be/DZSrePBL2Lg
 
-# Codepocalypse Now: LangChain4j vs JetBrains Koog — IntelliJ IDEA Conf 2026 (September 8)
+# Codepocalypse Now: LangChain4j vs JetBrains Koog at IntelliJ IDEA Conf 2026 (September 8)
 # Source: https://speaking.jbaru.ch/talks/ideaconf-2026-codepocalypse/
 https://youtu.be/BMCbNltyyxM
 
-# The Missing Protocol: How MCP Bridges LLMs and Data Streams — Amsterdam JUG (September 7, 2026)
+# The Missing Protocol: How MCP Bridges LLMs and Data Streams at Amsterdam JUG (September 7, 2026)
 # Source: https://speaking.gamov.io/talks/2026-09-07-amsterdam-jug-missing-protocol-mcp-bridges-llms-data-streams/
 https://youtu.be/oEfHmHD-ov4
 
-# Never Trust a Monkey — Voxxed Days Luxembourg 2026 (June 18)
+# Never Trust a Monkey at Voxxed Days Luxembourg 2026 (June 18)
 # Source: https://speaking.jbaru.ch/talks/voxxed-lu-2026-monkey/
 https://youtu.be/siomFk8BRHE

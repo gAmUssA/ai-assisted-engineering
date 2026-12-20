@@ -1,0 +1,340 @@
+{
+    "r2VkVftW7OE": {
+        "title": "RoboCoders: Judgment Day",
+        "event": "IntelliJ IDEA Conf 2026",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "What does a coding agent need to remember? Viktor opens his triathlon training app and Baruch shows how he automated his thermostat.",
+        "notes": "https://speaking.jbaru.ch/talks/ideaconf-2026-robocoders/",
+        "duration": 3631,
+        "publishDate": "2026-10-28T12:00:06Z"
+    },
+    "bFeRhxfqBeU": {
+        "title": "Codepocalypse Now",
+        "event": "Devoxx Belgium 2026",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "Viktor Gamov and Baruch Sadogursky build J-Claw in LangChain4j and JetBrains Koog. Its job is to get them out of mandatory AI training without reusing an excuse.",
+        "notes": "https://speaking.jbaru.ch/talks/devoxx-be-2026-codepocalypse/",
+        "duration": 10153,
+        "publishDate": "2026-10-06T21:25:48Z"
+    },
+    "DZSrePBL2Lg": {
+        "title": "RoboCoders: Judgment Day",
+        "event": "WeAreDevelopers North America 2026",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "The agents wrote the code. Who reviews it? Viktor and Baruch open their repositories and show how they handle conflicting reviews.",
+        "notes": "https://speaking.gamov.io/talks/2026-09-24-wearedevelopers-congress-north-robocoders-judgment-day/",
+        "duration": 7260,
+        "publishDate": "2026-09-27T14:41:35Z"
+    },
+    "migW5rSy98s": {
+        "title": "RoboCoders: Judgment Day",
+        "event": "JNation 2026",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "Claude Code and Junie tackle a smart bulb in this extended Kotlin workshop. The first surprise is how often the agents reach for Python.",
+        "notes": "https://speaking.jbaru.ch/talks/2026-05-26-jnation-2026-robocoders-judgment-day/",
+        "duration": 10380,
+        "publishDate": "2026-09-15T11:58:53Z"
+    },
+    "oEfHmHD-ov4": {
+        "title": "The Missing Protocol",
+        "event": "Amsterdam JUG 2026",
+        "speakers": ["Viktor Gamov"],
+        "description": "Viktor connects a language model to a stream of Kafka events through the Model Context Protocol (MCP).",
+        "notes": "https://speaking.gamov.io/talks/2026-09-07-amsterdam-jug-missing-protocol-mcp-bridges-llms-data-streams/",
+        "duration": 3644,
+        "publishDate": "2026-09-10T23:44:42Z"
+    },
+    "BMCbNltyyxM": {
+        "title": "Codepocalypse Now",
+        "event": "IntelliJ IDEA Conf 2026",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "Two versions of J-Claw draft a reply to a calendar invite. Follow the move from chat to tool calls and memory in Koog and LangChain4j.",
+        "notes": "https://speaking.jbaru.ch/talks/ideaconf-2026-codepocalypse/",
+        "duration": 5454,
+        "publishDate": "2026-09-09T10:15:49Z"
+    },
+    "FK4UIHD_IM0": {
+        "title": "RoboCoders: Judgment Day",
+        "event": "J-Spring 2026",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "A camera, a smart bulb and two LED bars put Claude Code and Junie to the test. What if the device accepts a command and nothing lights up?",
+        "notes": "https://speaking.jbaru.ch/talks/jspring-2026-robocoders/",
+        "duration": 3702,
+        "publishDate": "2026-07-02T12:44:49Z"
+    },
+    "siomFk8BRHE": {
+        "title": "Never Trust a Monkey",
+        "event": "Voxxed Days Luxembourg 2026",
+        "speakers": ["Baruch Sadogursky"],
+        "description": "The coverage report looks great. The app won’t run. Baruch traces the gap between the original request and the tests an agent wrote.",
+        "notes": "https://speaking.jbaru.ch/talks/voxxed-lu-2026-monkey/",
+        "duration": 3196,
+        "publishDate": "2026-06-18T11:53:49Z"
+    },
+    "y85Xxx-vWZw": {
+        "title": "The Missing Protocol",
+        "event": "Lisbon Kafka Meetup 2026",
+        "speakers": ["Viktor Gamov"],
+        "description": "How can an agent respond to an event as it happens? Viktor walks through MCP tools backed by Kafka.",
+        "notes": "https://speaking.gamov.io/talks/2026-05-28-lisbon-kafka-missing-protocol-mcp-bridges-llms-data-streams/",
+        "duration": 3200,
+        "publishDate": "2026-05-31T22:18:16Z"
+    },
+    "T3I15mNEwUQ": {
+        "title": "Codepocalypse Now",
+        "event": "JNation 2026",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "J-Claw has a dinner invitation to decline. Watch Koog and LangChain4j turn a chatbot into an assistant that can check the calendar and reply.",
+        "notes": "https://speaking.gamov.io/talks/2026-05-26-jnation-2026-codepocalypse-now-langchain4j-koog/",
+        "duration": 2905,
+        "publishDate": "2026-05-26T15:22:35Z"
+    },
+    "T6PCF0s57fg": {
+        "title": "The Missing Protocol",
+        "event": "Foobar.io Athens 2026",
+        "speakers": ["Viktor Gamov"],
+        "description": "Viktor shows how an MCP server gives a language model access to events flowing through Apache Kafka.",
+        "duration": 3687,
+        "publishDate": "2026-05-04T12:57:11Z"
+    },
+    "1HPygt1_9z8": {
+        "title": "The Missing Protocol",
+        "event": "Arc of AI 2026",
+        "speakers": ["Viktor Gamov"],
+        "description": "Follow an event from a Kafka stream to an agent and see where MCP fits in the application.",
+        "notes": "https://speaking.gamov.io/talks/2026-04-14-arc-of-ai-missing-protocol-mcp-bridges-llms-data-streams/",
+        "duration": 4068,
+        "publishDate": "2026-04-27T16:26:22Z"
+    },
+    "0pycZkvzecg": {
+        "title": "Never Trust a Monkey",
+        "event": "JCON Europe 2026",
+        "speakers": ["Baruch Sadogursky"],
+        "description": "Baruch uses examples and tests to track what gets lost between a feature request, a prompt and the code an agent delivers.",
+        "notes": "https://speaking.jbaru.ch/talks/2026-04-22-jcon-eu-2026-monkey/",
+        "duration": 2879,
+        "publishDate": "2026-04-22T11:47:38Z"
+    },
+    "TcObbKZkxEk": {
+        "title": "RoboCoders: The Battle of Agents",
+        "event": "Arc of AI 2026",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "Claude Code and GitHub Copilot build a face recognition demo. Can they show how sure the model is about the person in front of the camera?",
+        "notes": "https://speaking.jbaru.ch/talks/2026-04-16-arcofai26-robocoders-judgment-day/",
+        "duration": 4078,
+        "publishDate": "2026-04-20T15:59:13Z"
+    },
+    "DJvY2k34SxA": {
+        "title": "Back to the Future of Software",
+        "event": "Arc of AI 2026",
+        "speakers": ["Baruch Sadogursky", "Leonid Igolnik"],
+        "description": "Baruch and Leonid turn a feature idea into a specification and check the tests an agent generates from it.",
+        "notes": "https://speaking.jbaru.ch/talks/2026-04-16-arcofai-bttf-2026/",
+        "duration": 3564,
+        "publishDate": "2026-04-17T17:52:10Z"
+    },
+    "M5AXc8iNY9Y": {
+        "title": "The AI-Native Developer",
+        "event": "Arc of AI 2026",
+        "speakers": ["Baruch Sadogursky", "Simon Maple"],
+        "description": "Baruch and Simon put a popular prompting tip to the test and ask the audience to predict the outcome.",
+        "notes": "https://speaking.jbaru.ch/talks/2026-04-14-arcofai26-ai-native-dev/",
+        "duration": 4176,
+        "publishDate": "2026-04-15T21:40:19Z"
+    },
+    "1x2agiUhi5A": {
+        "title": "Codepocalypse Now",
+        "event": "Arc of AI 2026",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "Viktor and Baruch compare how LangChain4j and Spring AI handle retrieval, tools and the decisions a Java agent has to make.",
+        "notes": "https://speaking.jbaru.ch/talks/2026-04-14-arcofai26-codepocalypse-now/",
+        "duration": 4262,
+        "publishDate": "2026-04-14T18:42:07Z"
+    },
+    "FB-n4hLZlj4": {
+        "title": "The Missing Protocol",
+        "event": "San Francisco JUG 2026",
+        "speakers": ["Viktor Gamov"],
+        "description": "Viktor shows Java developers how to connect MCP tools to a running data stream.",
+        "notes": "https://speaking.gamov.io/talks/2026-04-08-san-francisco-jug-missing-protocol-mcp-bridges-llms-data/",
+        "duration": 3791,
+        "publishDate": "2026-04-09T17:40:36Z"
+    },
+    "3l8q2aeQJCE": {
+        "title": "The Right 300 Tokens Beat 100k Noisy Ones",
+        "event": "QCon London 2026",
+        "speakers": ["Baruch Sadogursky"],
+        "description": "Baruch compares the effect of a short, specific instruction with giving an agent everything in the repository.",
+        "notes": "https://speaking.jbaru.ch/talks/2026-03-18-qcon-london-300-tokens/",
+        "duration": 3046,
+        "publishDate": "2026-03-18T12:31:07Z"
+    },
+    "S4hEhfsQumY": {
+        "title": "The Missing Protocol",
+        "event": "Garden State JUG 2026",
+        "speakers": ["Viktor Gamov"],
+        "description": "A Java user group session on building an event-driven agent with MCP and Apache Kafka.",
+        "notes": "https://speaking.gamov.io/talks/2026-03-10-garden-state-jug-missing-protocol-mcp-bridges-llms-data/",
+        "duration": 6541,
+        "publishDate": "2026-03-11T14:43:15Z"
+    },
+    "DrQ6J0ntrxo": {
+        "title": "Building a Schema Registry Skill for Claude",
+        "event": "Skill Clinic 2026",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "Viktor and Baruch write a Claude skill for working with Schema Registry and walk through publishing it.",
+        "duration": 3305,
+        "publishDate": "2026-03-11T12:43:16Z"
+    },
+    "h1YWIUDvj-8": {
+        "title": "The Missing Protocol",
+        "event": "Stockholm Kafka Meetup 2026",
+        "speakers": ["Viktor Gamov"],
+        "description": "Viktor explains what a language model can do with events delivered in real time through an MCP server.",
+        "notes": "https://speaking.gamov.io/talks/2026-02-03-stockholm-kafka-missing-protocol-mcp-bridges-llms-data/",
+        "duration": 2561,
+        "publishDate": "2026-02-04T14:50:01Z"
+    },
+    "POQRgUmTtGQ": {
+        "title": "Spec Kit with Agent Skills",
+        "event": "Agent Johnson and Special Agent Johnson 2026",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "Viktor and Baruch try GitHub Spec Kit with Tessl and show how to give an agent a reusable set of instructions.",
+        "duration": 4872,
+        "publishDate": "2026-02-03T13:46:14Z"
+    },
+    "dBJMFOT4yGc": {
+        "title": "RoboCoders: The Battle of Agents",
+        "event": "Jfokus 2026",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "A smart bulb refuses to cooperate. Viktor and Baruch compare how their agents work through setup and debugging on stage.",
+        "notes": "https://speaking.jbaru.ch/talks/2026-02-02-jfokus-2026-robocoders-judgment-day-ai-coding-agents-face-off/",
+        "duration": 5425,
+        "publishDate": "2026-02-02T15:40:16Z"
+    },
+    "aLaT1NcB9GY": {
+        "title": "Back to the Future of Software",
+        "event": "Vaadin Cruise Meetup 2026",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "Viktor plays Marty and Baruch plays Doc as they argue about prompts, specifications and whether developers still need to write tests.",
+        "notes": "https://speaking.jbaru.ch/talks/2026-02-01-vaadin-meetup-2026-back-to-the-future-of-software-how-to-survive-the-ai-apocalypse-with-tests-prompts-and-specs/",
+        "duration": 2557,
+        "publishDate": "2026-02-02T15:37:45Z"
+    },
+    "vXdT-KGxz-E": {
+        "title": "Can We Trust AI-Generated Code?",
+        "event": "AI By the Bay 2025",
+        "speakers": ["Baruch Sadogursky", "Leonid Igolnik"],
+        "description": "Baruch and Leonid look at how developers can tell whether generated code matches the intent behind a request.",
+        "duration": 1909,
+        "publishDate": "2025-12-22T15:27:00Z"
+    },
+    "i5WbFAJD2KU": {
+        "title": "RoboCoders: Spec-Driven Tools Face Off",
+        "event": "AI Native DevCon NYC 2025",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "Kiro and GitHub Spec Kit take different routes from a written requirement to a test. Viktor and Baruch compare the work each leaves to the developer.",
+        "notes": "https://speaking.jbaru.ch/talks/2025-11-01-ai-native-devcon-ny-2025-robocoders-judgment-day-spec-driven-tools-face-off-at-ai-native-devcon-ny-2025/",
+        "duration": 1719,
+        "publishDate": "2025-11-20T16:21:56Z"
+    },
+    "7_DL6Er9RlY": {
+        "title": "The Missing Protocol",
+        "event": "AI By the Bay 2025",
+        "speakers": ["Viktor Gamov"],
+        "description": "How can a model act on fresh data? Viktor introduces MCP through an Apache Kafka example.",
+        "notes": "https://speaking.gamov.io/talks/2025-11-18-ai-by-the-missing-protocol-mcp-bridges-llms-data-streams/",
+        "duration": 1631,
+        "publishDate": "2025-11-18T22:43:11Z"
+    },
+    "jH5TPk_usmA": {
+        "title": "Codepocalypse Now",
+        "event": "DevFest Toulouse 2025",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "Where does retrieval end and tool calling begin? Viktor and Baruch compare the code in LangChain4j and Spring AI.",
+        "notes": "https://speaking.jbaru.ch/talks/2025-11-01-devfest-toulouse-2025-codepocalypse-now-langchain4j-vs-spring-ai-at-devfest-toulouse-2025/",
+        "duration": 2411,
+        "publishDate": "2025-11-13T15:37:03Z"
+    },
+    "dwNQHgQQCgs": {
+        "title": "RoboCoders: Judgment Day",
+        "event": "BaselOne 2025",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "Two coding tools get the same assignment at BaselOne. Build a controller that can switch on a real smart bulb.",
+        "notes": "https://speaking.jbaru.ch/talks/2025-09-30-baselone-2025-robocoders-judgment-day-ai-coding-tools-face-off-at-baselone-2025/",
+        "duration": 2832,
+        "publishDate": "2025-10-16T20:41:11Z"
+    },
+    "iWRaeqeQZF0": {
+        "title": "RoboCoders: Judgment Day",
+        "event": "Devoxx Belgium 2025",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "This workshop follows the smart bulb project from an empty directory through the choices the presenters make when the agents get stuck.",
+        "notes": "https://speaking.jbaru.ch/talks/2025-09-30-devoxx-be-2025-robocoders-judgment-day-ai-coding-tools-face-off-at-devoxx-be-2025/",
+        "duration": 10869,
+        "publishDate": "2025-10-07T22:28:28Z"
+    },
+    "IcWW5Ln5CYQ": {
+        "title": "RoboCoders: Judgment Day",
+        "event": "Dev2Next 2025",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "Viktor and Baruch try to get a camera and a light to work together. They compare how the tools turn a specification into tests.",
+        "notes": "https://speaking.jbaru.ch/talks/2025-10-01-dev2next-2025-robocoders-judgment-day/",
+        "duration": 3993,
+        "publishDate": "2025-10-03T01:25:24Z"
+    },
+    "UcUE2FHQz2Q": {
+        "title": "Codepocalypse Now",
+        "event": "Dev2Next 2025",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "Start with a single model call and follow two Java implementations as they add memory, retrieval and MCP tools.",
+        "notes": "https://speaking.jbaru.ch/talks/2025-09-30-dev2next-codepocalypse-now-langchain4j-vs-spring-ai-at-dev2next/",
+        "duration": 4608,
+        "publishDate": "2025-10-01T19:28:10Z"
+    },
+    "nTC00iE3aNs": {
+        "title": "Why Your Agents Need Events, Not Endpoints",
+        "event": "AgentCon 2025",
+        "speakers": ["Viktor Gamov"],
+        "description": "A customer service bot needs current inventory. Viktor compares requesting updates with subscribing to changes.",
+        "notes": "https://speaking.gamov.io/talks/2025-06-24-agentcon-2025-your-agents-need-events-not-endpoints/",
+        "duration": 694,
+        "publishDate": "2025-06-29T02:37:13Z"
+    },
+    "u6dWLYQHpkg": {
+        "title": "RoboCoders: Judgment Day",
+        "event": "Devoxx Poland 2025",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "An audience member’s orange shirt becomes the test case. Can the camera pick up the color and pass it on to a smart bulb?",
+        "notes": "https://speaking.jbaru.ch/talks/2025-06-12-devoxx-poland-robocoders-judgment/",
+        "duration": 7081,
+        "publishDate": "2025-06-12T17:10:06Z"
+    },
+    "5q_LQNMIvqY": {
+        "title": "RoboCoders: Judgment Day",
+        "event": "AI Fokus 2025",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "A red hoodie in the audience gives Viktor and Baruch a way to check their agents’ code against a real camera feed.",
+        "notes": "https://speaking.jbaru.ch/talks/2025-06-10-ai-fokus-robocoders-judgment/",
+        "duration": 2976,
+        "publishDate": "2025-06-10T14:15:01Z"
+    },
+    "w35WrPfZYxA": {
+        "title": "Codepocalypse Now",
+        "event": "J-Spring 2025",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "Viktor and Baruch add conversational memory and retrieval to Java apps, then try local models with Docker Model Runner and Ollama.",
+        "notes": "https://speaking.jbaru.ch/talks/2025-06-05-spring-2025-codepocalypse-now/",
+        "duration": 2952,
+        "publishDate": "2025-06-06T07:06:36Z"
+    },
+    "lkMhqEyjfXs": {
+        "title": "Codepocalypse Now",
+        "event": "Devoxx France 2025",
+        "speakers": ["Viktor Gamov", "Baruch Sadogursky"],
+        "description": "In a live comparison of LangChain4j and Spring AI, the presenters build up two codebases from a first prompt to tools and guardrails.",
+        "notes": "https://speaking.gamov.io/talks/2025-04-16-devoxxfr-codepocalypse-now-langchain4j-spring/",
+        "duration": 10164,
+        "publishDate": "2025-05-02T15:35:00Z"
+    }
+}

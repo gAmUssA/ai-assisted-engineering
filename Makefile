@@ -9,7 +9,7 @@ SHELL := bash
 MAKEFLAGS += --warn-undefined-variables
 MAKEFLAGS += --no-builtin-rules
 
-.PHONY: help serve build deploy clean setup test test-all test-api test-pbt config
+.PHONY: help serve build deploy clean setup test test-all test-api test-pbt config update-videos
 
 # Default target
 help: ## 📋 Show this help message
@@ -146,32 +146,14 @@ clean: ## 🧹 Clean up generated files
 	@rm -f styles.min.css script.min.js
 	@echo "✅ Cleanup completed!"
 
-config: ## 🎥 Generate config.js from YouTube URLs with YouTube Data API v3
-	@echo "🎥 Generating video config with YouTube Data API v3..."
-	@if [ -f "urls.txt" ]; then \
-		echo "� ProcessiBng urls.txt with YouTube Data API v3..."; \
-		if [ -z "$$YOUTUBE_API_KEY" ]; then \
-			echo "⚠️  No YOUTUBE_API_KEY environment variable found"; \
-			echo "💡 Set your API key: export YOUTUBE_API_KEY='your-key'"; \
-			echo "💡 Or use: make config YOUTUBE_API_KEY='your-key'"; \
-		fi; \
-		bun generate-video-config.js; \
-		if [ $$? -eq 0 ]; then \
-			echo "✅ Video config updated with real YouTube metadata!"; \
-		else \
-			echo "❌ Failed to generate config - check API key"; \
-		fi; \
-	else \
-		echo "❌ urls.txt not found"; \
-		echo "💡 Create urls.txt with your YouTube URLs"; \
-		exit 1; \
-	fi
+config: ## Generate config.js from urls.txt, recording notes and YouTube
+	@bun generate-video-config.js
 
-update-videos: ## 🎥 Update video configuration (interactive)
+update-videos: ## List the configured recording titles and editing instructions
 	@echo "🎥 Video Configuration Helper"
-	@echo "📝 Edit config.js to update your video list"
+	@echo "Edit urls.txt and recordings.json, then run make config"
 	@echo "Current videos:"
-	@grep -A 1 "title:" config.js | grep -v "^--$$" || echo "⚠️  No videos configured"
+	@grep '"title":' config.js
 	@echo "💡 YouTube Video ID format: https://www.youtube.com/watch?v=VIDEO_ID"
 
 status: ## 📊 Show project status
