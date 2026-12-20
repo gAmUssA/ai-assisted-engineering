@@ -5,7 +5,7 @@
 const eventsConfig = [
     {
         "name": "AgentCon - Phoenix",
-        "link": "https://globalai.community/chapters/phoenix/events/agentcon-phoenix/",
+        "link": "https://createwith.com/event/mexico-city-agentcon-phoenix-jun-2026",
         "country": "United States",
         "countryCode": "US",
         "flag": "🇺🇸",
@@ -25,11 +25,12 @@ const eventsConfig = [
     },
     {
         "name": "Data + AI Summit 2026",
-        "link": "https://www.databricks.com/dataaisummit",
+        "link": "https://www.databricks.com/dataaisummit/event-archive",
         "country": "United States",
         "countryCode": "US",
         "flag": "🇺🇸",
         "date": "2026-06-15",
+        "endDate": "2026-06-18",
         "displayDate": "June 15-18, 2026",
         "city": "San Francisco"
     },
@@ -45,11 +46,12 @@ const eventsConfig = [
     },
     {
         "name": "VibeKode Netherlands 2026",
-        "link": "https://vibekode.it/netherlands/",
+        "link": "https://vibekode.it/netherlands/program-netherlands/",
         "country": "Netherlands",
         "countryCode": "NL",
         "flag": "🇳🇱",
         "date": "2026-10-05",
+        "endDate": "2026-10-07",
         "displayDate": "October 5-7, 2026",
         "city": "Utrecht"
     }

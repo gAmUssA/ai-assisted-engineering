@@ -7,6 +7,11 @@
 
 const fs = require('fs');
 const path = require('path');
+const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
+const { tmpdir } = require('node:os');
+const { parseUrlsFile } = require('../generate-video-config.js');
+const { selectRecordings, formatDuration, groupEvents } = require('../script.js');
 
 // Test configuration
 const requiredFiles = [
@@ -14,6 +19,7 @@ const requiredFiles = [
     'styles.css', 
     'script.js',
     'config.js',
+    'recordings.json',
     'generate-video-config.js',
     'urls.txt'
 ];
@@ -112,6 +118,119 @@ function testConfigStructure() {
     }
     
     return { passed, total };
+}
+
+function testRecordings() {
+    const videos = require('../config.js');
+    const recordings = require('../recordings.json');
+    const site = require('../site-config.js');
+    const ids = parseUrlsFile(path.join(__dirname, '../urls.txt')).map(video => video.id);
+    assert.equal(new Set(ids).size, ids.length, 'Each YouTube recording should appear once');
+    assert.deepEqual(videos.map(video => video.id).sort(), ids.sort(), 'Run make config after changing URLs');
+    const together = videos.filter(video => video.speakers?.includes('Viktor Gamov') &&
+        video.speakers.includes('Baruch Sadogursky'));
+    for (const [id, event] of [
+        ['r2VkVftW7OE', 'IntelliJ IDEA Conf 2026'],
+        ['bFeRhxfqBeU', 'Devoxx Belgium 2026'],
+        ['migW5rSy98s', 'JNation 2026'],
+        ['FK4UIHD_IM0', 'J-Spring 2026']
+    ]) {
+        const talk = together.find(video => video.id === id);
+        assert.equal(talk?.event, event, `Missing joint session at ${event}`);
+        assert.match(talk.notes, /^https:\/\/speaking\.(?:gamov\.io|jbaru\.ch)\/talks\//);
+    }
+    assert.ok(!together.some(video => video.id === 'oEfHmHD-ov4'), 'Solo talks stay outside the joint selection');
+    assert.deepEqual(videos.filter(video => video.isNew), videos.slice(0, 3));
+    for (const video of videos) {
+        assert.notEqual(video.title, 'Video Title Unavailable');
+        assert.ok(video.title && video.description && video.thumbnail.includes(video.id));
+        if (recordings[video.id]) {
+            for (const field of ['title', 'event', 'description', 'speakers', 'notes', 'duration']) {
+                assert.deepEqual(video[field], recordings[video.id][field], `Regenerate ${video.id} after changing ${field}`);
+            }
+        }
+    }
+    const selection = selectRecordings(videos, site.videos.hosts, site.hero.featuredId);
+    assert.equal(selection.featured?.id, site.hero.featuredId);
+    assert.deepEqual(selection.together, together.filter(video => video !== selection.featured));
+    assert.deepEqual(selection.all, videos.filter(video => video !== selection.featured));
+    const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+    assert.ok(html.includes(`href="https://www.youtube.com/watch?v=${site.hero.featuredId}"`));
+    assert.ok(html.includes(selection.featured.thumbnail));
+    assert.ok(html.includes(selection.featured.notes));
+    console.log('✅ Gallery IDs, speaker credits, first-party notes, thumbnails and newest flags');
+    return { passed: 1, total: 1 };
+}
+
+function testRecordingGeneration() {
+    const dir = fs.mkdtempSync(path.join(tmpdir(), 'talks-'));
+    const generate = () => execFileSync(process.execPath, [path.join(__dirname, '../generate-video-config.js')], {
+        cwd: dir, env: { ...process.env, YOUTUBE_API_KEY: '' }, stdio: 'pipe'
+    });
+    try {
+        const notes = require('../recordings.json');
+        const ids = ['bFeRhxfqBeU', 'r2VkVftW7OE'];
+        const urls = path.join(dir, 'urls.txt');
+        fs.writeFileSync(urls, ids.map(id => `https://youtu.be/${id}`).join('\n'));
+        const input = path.join(dir, 'recordings.json');
+        fs.writeFileSync(input, JSON.stringify(Object.fromEntries(ids.map(id => [id, notes[id]]))));
+        generate();
+        const output = path.join(dir, 'config.js');
+        const generated = require(output);
+        assert.deepEqual(generated.map(video => video.id), ['r2VkVftW7OE', 'bFeRhxfqBeU']);
+        assert.ok(generated.every(video => video.isNew));
+        const good = fs.readFileSync(output, 'utf8');
+        for (const invalid of [{ publishDate: 'bad-date' }, { duration: -1 }, { speakers: [] }, { notes: 'https://example.org/' }]) {
+            fs.writeFileSync(input, JSON.stringify({ [ids[0]]: { ...notes[ids[0]], ...invalid } }));
+            assert.throws(generate, /bFeRhxfqBeU/);
+        }
+        fs.writeFileSync(input, '{}');
+        assert.throws(generate, /YOUTUBE_API_KEY/);
+        fs.writeFileSync(input, JSON.stringify(notes));
+        fs.writeFileSync(urls, '# no active videos\n');
+        assert.throws(generate, /at least one YouTube URL/);
+        fs.writeFileSync(urls, `https://youtu.be/${ids[0]}\nhttps://www.youtube.com/watch?v=${ids[0]}&t=10`);
+        assert.throws(generate, /duplicate YouTube IDs/);
+        fs.writeFileSync(urls, `https://youtu.be/${ids[0]}\ninvalid-url`);
+        assert.throws(generate, /Invalid YouTube URL/);
+        assert.equal(fs.readFileSync(output, 'utf8'), good, 'Failed generation must preserve the last valid gallery');
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+    console.log('✅ Offline generation, upload order and invalid metadata handling');
+    return { passed: 1, total: 1 };
+}
+
+function testGalleryBehavior() {
+    const hosts = ['Viktor Gamov', 'Baruch Sadogursky'];
+    const solo = { id: 'solo', speakers: [hosts[0]] };
+    const shared = { id: 'shared', speakers: [...hosts].reverse() };
+    const uncredited = { id: 'uncredited' };
+    const videos = [solo, shared, uncredited];
+    const selection = selectRecordings(videos, hosts, solo.id);
+    assert.equal(selection.featured, undefined);
+    assert.deepEqual(selection.together, [shared]);
+    assert.deepEqual(selection.all, videos);
+    assert.deepEqual(selectRecordings([], hosts, 'missing').all, []);
+    assert.equal(formatDuration(), '');
+    assert.equal(formatDuration(65), '1:05');
+    assert.equal(formatDuration(3631), '1:00:31');
+    assert.equal(formatDuration(10153), '2:49:13');
+    console.log('✅ Speaker filtering, absent feature, empty list and runtimes');
+    return { passed: 1, total: 1 };
+}
+
+function testEventGrouping() {
+    const past = { date: '2026-05-02' };
+    const recent = { date: '2026-05-21' };
+    const ongoing = { date: '2026-05-22', endDate: '2026-05-24' };
+    const next = { date: '2026-05-25' };
+    const events = [past, next, recent, ongoing];
+    assert.deepEqual(groupEvents(events, '2026-05-24'), { upcoming: [ongoing, next], past: [recent, past] });
+    assert.deepEqual(groupEvents(events, '2026-05-25'), { upcoming: [next], past: [ongoing, recent, past] });
+    assert.deepEqual(groupEvents(events, '2026-05-26').upcoming, []);
+    console.log('✅ Upcoming and past event order through the last day of a conference');
+    return { passed: 1, total: 1 };
 }
 
 function testHtmlStructure() {
@@ -233,6 +352,10 @@ async function runAllTests() {
     // Run all test categories
     results.push(testFileStructure());
     results.push(testConfigStructure());
+    results.push(testRecordings());
+    results.push(testRecordingGeneration());
+    results.push(testGalleryBehavior());
+    results.push(testEventGrouping());
     results.push(testHtmlStructure());
     results.push(testGitHubActions());
     
