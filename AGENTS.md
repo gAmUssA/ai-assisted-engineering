@@ -5,7 +5,7 @@ This file applies to the entire repository. Keep it current when commands, conte
 ## Architecture and sources of truth
 
 - This is a static, single-page website built with vanilla HTML, CSS, and JavaScript. Preserve browser-ready files; do not introduce a framework, bundler, backend, or package manager migration for routine work.
-- `index.html` holds initial content, social metadata, templates and the no-script links. `styles.css` sets the layout. `script.js` renders the speaker filter, recordings, player, speakers and events.
+- `index.html` holds initial content, social metadata, templates and the no-script links. `styles.css` sets the layout. `script.js` renders the archive totals, recording search, speaker filter, recordings, player, speakers and events.
 - `site-config.js` supplies metadata, navigation, speakers, the featured ID and the names used for filtering. Keep corresponding initial content in `index.html` consistent for crawlers and browsers without JavaScript.
 - `events-config.js` supplies `name`, `link`, `country`, `countryCode`, `flag`, `date`, optional `endDate`, `displayDate` and `city`. Use ISO calendar dates (`YYYY-MM-DD`).
 - `urls.txt` selects the videos. `recordings.json` supplies reviewed metadata by YouTube ID. Run `make config` to generate the tracked, browser-consumed `config.js` with `generate-video-config.js`. Do not hand-edit it. The older `generate-config.js` and `generate-config.py` are inactive.
@@ -32,6 +32,7 @@ Do not run `make setup` on an existing checkout: it can initialize Git, stage ev
 - For recordings, put one YouTube URL per line in `urls.txt`. Blank lines and `#` comments are supported. Match the event, speakers and actual recording against the [two catalogs](README.md#updating-recordings). Avoid duplicate uploads of the same session.
 - In `recordings.json`, provide `title`, `event`, `speakers` (full names), `description`, `duration` (seconds), `publishDate` (YouTube upload time in UTC) and optional `notes` (the speaker’s talk page). Only credited joint talks enter the default filter. A featured talk appears once above the grid.
 - When changing `hero.featuredId`, update the initial heading, description, runtime, image, watch link, notes and both social preview images in `index.html`. Keep the direct YouTube links current.
+- The green engraving treatment in `styles.css` targets only the Devoxx workshop poster. The archive totals include the featured talk once. Hide total runtime and the chart if any duration is missing.
 - Run `make config`. Reviewed entries build offline. An ID missing from the catalog requires `YOUTUBE_API_KEY` for the API lookup and appears under All speakers until credited. Invalid or duplicate URLs and metadata errors stop generation before writing the output.
 - Check that generated IDs match the URL set, titles and thumbnails work, uploads sort newest first and at most three dated videos receive `isNew`. Commit the regenerated `config.js` alongside the inputs. Pages reuses existing video data.
 
@@ -50,6 +51,7 @@ make test-pbt   # Description extraction property suite
 - Bun is the intended runtime. The full runner currently launches child suites with `node`; treat this as incomplete migration, not an intentional Node prerequisite. Report the drift and correct it when working on the runner.
 - Parse changed browser JavaScript with `bun build <file.js> --target browser --outdir <temporary-directory>` without executing DOM code. Keep the output outside the repository. There is no configured repository-wide formatter or linter; follow nearby style and avoid unrelated reformatting.
 - For UI/content changes, preview desktop and mobile widths. Check navigation, both speaker filters, show all/fewer, real playback, direct links and notes, close and Escape behavior, focus return, event links, keyboard access, reduced motion and the browser console/network panel. Check the direct links with JavaScript disabled.
+- Check search with Ctrl K or ⌘ K, Enter and Escape. Switching speaker filters should keep the query. A match for the featured workshop should link to the existing player.
 - Existing tests primarily validate files and data; passing tests do not prove browser rendering or live YouTube embedding works. Verify both when relevant.
 - `make build` only attempts optional CSS/JS minification. The page loads unminified files, and Pages does not invoke this target. A successful build message is not deployment evidence.
 - Keep local minified assets, `_site/`, caches, and preview screenshots out of commits. `make clean` removes only `styles.min.css` and `script.min.js`.

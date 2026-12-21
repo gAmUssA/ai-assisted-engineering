@@ -2,6 +2,8 @@
 
 [AI-Assisted Engineering](https://ai-assisted.engineering/) collects live coding sessions by Viktor Gamov and Baruch Sadogursky. The homepage features one workshop and opens the gallery on their joint talks. Select **All speakers** for solo talks and sessions with other presenters.
 
+Press **⌘ K** or **Ctrl K** to search the selected talks by title, speaker, event or demo topic. **Enter** focuses the first match and **Escape** clears the search. The totals and duration chart cover the entire archive, including the featured workshop.
+
 ## Running the site
 
 The site uses plain HTML, CSS and JavaScript. The checked-in gallery works without a build or API key. From the repository root, start a local server and open [localhost:8000](http://localhost:8000/).

@@ -11,7 +11,7 @@ const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const { tmpdir } = require('node:os');
 const { parseUrlsFile } = require('../generate-video-config.js');
-const { selectRecordings, formatDuration, groupEvents } = require('../script.js');
+const { selectRecordings, archiveStats, searchRecordings, formatDuration, groupEvents } = require('../script.js');
 
 // Test configuration
 const requiredFiles = [
@@ -220,6 +220,42 @@ function testGalleryBehavior() {
     return { passed: 1, total: 1 };
 }
 
+function testArchiveStats() {
+    const hosts = ['Viktor Gamov', 'Baruch Sadogursky'];
+    const videos = [
+        { speakers: hosts, duration: 10153, notes: 'https://speaking.jbaru.ch/talks/devoxx-be-2026-codepocalypse/' },
+        { speakers: [hosts[0]], duration: 90 },
+        { speakers: [...hosts].reverse(), duration: 3600 }
+    ];
+    assert.deepEqual(archiveStats(videos, hosts), { total: 3, joint: 2, notes: 1, runtime: 13843 });
+    assert.equal(formatDuration(166176), '46:09:36', 'Runtime continues past 24 hours');
+    assert.deepEqual(archiveStats([], hosts), { total: 0, joint: 0, notes: 0, runtime: null });
+    assert.deepEqual(archiveStats([...videos, { title: 'Uncredited upload' }], hosts),
+        { total: 4, joint: 2, notes: 1, runtime: null }, 'Do not label a partial runtime as a total');
+    for (const duration of [0, -1, '60', Infinity]) {
+        assert.equal(archiveStats([{ duration }], hosts).runtime, null);
+    }
+    console.log('✅ Archive totals, missing durations and joint credits');
+    return { passed: 1, total: 1 };
+}
+
+function testRecordingSearch() {
+    const videos = require('../config.js');
+    const ids = query => searchRecordings(videos, query).map(video => video.id);
+    assert.deepEqual(ids('  koog   BELGIUM  2026 '), ['bFeRhxfqBeU']);
+    assert.deepEqual(ids('baruch  jspring  claude'), ['FK4UIHD_IM0']);
+    assert.deepEqual(ids('JNation 2026'), ['migW5rSy98s', 'T3I15mNEwUQ']);
+    assert.deepEqual(ids('  '), videos.map(video => video.id));
+    assert.deepEqual(ids('unlisted-conference'), []);
+    assert.deepEqual(ids('-'), []);
+    assert.deepEqual(ids('J-Spring'), ids('jspring'));
+    assert.deepEqual(searchRecordings([{ title: 'Café' }], 'cafe'), [{ title: 'Café' }]);
+    assert.deepEqual(searchRecordings([{ title: 'Café' }], 'undefined'), []);
+    assert.deepEqual(searchRecordings([], 'video'), []);
+    console.log('✅ Search by title, event, speaker and topic in upload order');
+    return { passed: 1, total: 1 };
+}
+
 function testEventGrouping() {
     const past = { date: '2026-05-02' };
     const recent = { date: '2026-05-21' };
@@ -355,6 +391,8 @@ async function runAllTests() {
     results.push(testRecordings());
     results.push(testRecordingGeneration());
     results.push(testGalleryBehavior());
+    results.push(testArchiveStats());
+    results.push(testRecordingSearch());
     results.push(testEventGrouping());
     results.push(testHtmlStructure());
     results.push(testGitHubActions());

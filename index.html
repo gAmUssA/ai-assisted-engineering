@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://i.ytimg.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <script>
         if (location.hostname === 'ai-assisted.engineering') {
             const analytics = document.createElement('script');
@@ -48,13 +48,10 @@
         </nav>
     </header>
 
-    <main class="container">
+    <main>
         <section class="hero" data-video-id="bFeRhxfqBeU" aria-labelledby="featured-title">
             <div class="hero-content">
-                <div class="video-meta">
-                    <p class="event-name">Devoxx Belgium 2026</p>
-                    <span class="duration">2:49:13</span>
-                </div>
+                <p class="event-name">Devoxx Belgium 2026</p>
                 <h1 id="featured-title">Codepocalypse Now</h1>
                 <p class="hero-description">Viktor Gamov and Baruch Sadogursky build J-Claw in LangChain4j and JetBrains Koog. Its job is to get them out of mandatory AI training without reusing an excuse.</p>
                 <div class="hero-buttons">
@@ -62,20 +59,46 @@
                     <a class="text-link" href="https://speaking.jbaru.ch/talks/devoxx-be-2026-codepocalypse/">Talk notes</a>
                 </div>
             </div>
-            <div class="video-thumbnail">
-                <img src="https://i.ytimg.com/vi/bFeRhxfqBeU/maxresdefault.jpg" width="1280" height="720" fetchpriority="high" alt="Viktor and Baruch face off with LangChain4j and Koog at Devoxx Belgium">
+            <div class="featured-screen">
+                <div class="screen-head">
+                    <span class="screen-path"><span aria-hidden="true">~/videos/</span>featured</span>
+                    <span class="duration">2:49:13</span>
+                </div>
+                <div class="video-thumbnail">
+                    <img src="https://i.ytimg.com/vi/bFeRhxfqBeU/maxresdefault.jpg" width="1280" height="720" fetchpriority="high" alt="Viktor and Baruch face off with LangChain4j and Koog at Devoxx Belgium">
+                </div>
             </div>
         </section>
 
-        <section id="videos" class="videos" aria-labelledby="videos-title">
+        <aside class="container archive-stats" aria-label="Full recording archive" hidden>
+            <dl>
+                <div><dt>Recordings</dt><dd data-stat="total"></dd></div>
+                <div><dt>Joint talks</dt><dd data-stat="joint"></dd></div>
+                <div><dt>With notes</dt><dd data-stat="notes"></dd></div>
+                <div><dt>Total runtime</dt><dd data-stat="runtime"></dd></div>
+            </dl>
+            <figure>
+                <div class="duration-plot" role="img"></div>
+                <figcaption>Duration per talk <span>Newest first</span></figcaption>
+            </figure>
+        </aside>
+
+        <section id="videos" class="container videos" aria-labelledby="videos-title">
             <div class="section-header">
-                <h2 id="videos-title">More recordings</h2>
+                <h2 id="videos-title">Recordings</h2>
                 <div class="speaker-filter" role="group" aria-label="Filter by speaker" hidden>
                     <button type="button" aria-pressed="true" aria-controls="videoGrid" data-filter="together">Viktor &amp; Baruch</button>
                     <button type="button" aria-pressed="false" aria-controls="videoGrid" data-filter="all">All speakers</button>
                 </div>
+                <search class="recording-search" hidden>
+                    <label for="recordingQuery">Find<span class="visually-hidden"> recordings</span></label>
+                    <input id="recordingQuery" type="search" autocomplete="off" spellcheck="false" placeholder="Title, event, speaker" aria-controls="videoGrid" aria-keyshortcuts="Control+k Meta+k" maxlength="100">
+                    <kbd aria-hidden="true">Ctrl K</kbd>
+                    <button type="button" class="clear-search" aria-label="Clear search" hidden>×</button>
+                </search>
             </div>
             <p id="videoStatus" role="status">Loading recordings…</p>
+            <a class="text-link featured-result" href="#home" hidden></a>
             <div class="video-grid" id="videoGrid"></div>
             <div class="video-fallback" id="videoFallback">
                 <a href="https://www.youtube.com/watch?v=r2VkVftW7OE">RoboCoders at IntelliJ IDEA Conf</a>
@@ -100,7 +123,7 @@
             </article>
         </template>
 
-        <section id="experts" class="meet-experts" aria-labelledby="experts-title">
+        <section id="experts" class="container meet-experts" aria-labelledby="experts-title">
             <h2 id="experts-title">The speakers</h2>
             <div class="experts-grid" id="expertsGrid">
                 <a class="text-link" href="https://speaking.gamov.io/">Viktor Gamov’s talks</a>
@@ -125,7 +148,7 @@
             </article>
         </template>
 
-        <section id="events" class="events" aria-labelledby="events-title">
+        <section id="events" class="container events" aria-labelledby="events-title">
             <h2 id="events-title">Events</h2>
             <div id="eventsGrid" class="events-grid">
                 <a class="text-link" href="https://sessionize.com/vikgamov/">Viktor’s calendar on Sessionize</a>
@@ -133,7 +156,7 @@
             </div>
         </section>
 
-        <section id="about" class="about" aria-labelledby="about-title">
+        <section id="about" class="container about" aria-labelledby="about-title">
             <div id="why-ai">
                 <h2 id="about-title">About the talks</h2>
                 <p>In <strong>RoboCoders</strong>, Viktor and Baruch hand the same task to different coding agents. Sometimes the test is as simple as watching a light bulb.</p>
