@@ -1,8 +1,33 @@
+function hasBothSpeakers(video, hosts) {
+    return hosts.every(name => video.speakers?.includes(name));
+}
+
 function selectRecordings(videos, hosts, featuredId) {
-    const together = video => hosts.every(name => video.speakers?.includes(name));
+    const together = video => hasBothSpeakers(video, hosts);
     const featured = videos.find(video => video.id === featuredId && together(video));
     const all = videos.filter(video => video !== featured);
     return { featured, together: all.filter(together), all };
+}
+
+function archiveStats(videos, hosts) {
+    const timed = videos.length && videos.every(video => Number.isFinite(video.duration) && video.duration > 0);
+    return {
+        total: videos.length,
+        joint: videos.filter(video => hasBothSpeakers(video, hosts)).length,
+        notes: videos.filter(video => video.notes).length,
+        runtime: timed ? videos.reduce((sum, video) => sum + video.duration, 0) : null
+    };
+}
+
+function searchRecordings(videos, query) {
+    if (!query.trim()) return videos;
+    const normalize = value => value.normalize('NFD').replace(/[\p{M}-]/gu, '').toLowerCase();
+    const terms = normalize(query).trim().split(/\s+/);
+    if (!terms[0]) return [];
+    return videos.filter(video => {
+        const text = normalize([video.title, video.event, ...(video.speakers || []), video.description].join(' '));
+        return terms.every(term => text.includes(term));
+    });
 }
 
 function formatDuration(seconds) {
@@ -107,6 +132,35 @@ function createVideoCard(video, showSpeakers) {
     return card;
 }
 
+function initializeArchiveStats(videos, hosts) {
+    const panel = document.querySelector('.archive-stats');
+    panel.removeAttribute('aria-busy');
+    panel.hidden = !videos?.length;
+    if (panel.hidden) return;
+    const stats = archiveStats(videos, hosts);
+    for (const [key, value] of Object.entries(stats)) {
+        const field = panel.querySelector(`[data-stat="${key}"]`);
+        field.parentElement.hidden = value === null;
+        field.textContent = key === 'runtime' ? formatDuration(value) : value;
+    }
+
+    // Keep the chart and total on the same basis when an upload lacks a duration.
+    panel.querySelector('figure').hidden = stats.runtime === null;
+    if (stats.runtime !== null) {
+        const plot = panel.querySelector('.duration-plot');
+        const times = videos.map(video => video.duration);
+        const longest = Math.max(...times);
+        const shortest = Math.min(...times);
+        plot.setAttribute('aria-label', `Recording lengths from ${formatDuration(shortest)} to ${formatDuration(longest)}, newest first`);
+        for (const video of videos) {
+            const bar = document.createElement('span');
+            bar.style.height = `${100 * video.duration / longest}%`;
+            bar.title = `${video.title} · ${video.event} · ${formatDuration(video.duration)}`;
+            plot.appendChild(bar);
+        }
+    }
+}
+
 function initializeVideoGrid(videos) {
     const status = document.getElementById('videoStatus');
     const grid = document.getElementById('videoGrid');
@@ -121,26 +175,87 @@ function initializeVideoGrid(videos) {
     const { hosts, previewCount } = siteConfig.videos;
     const selection = selectRecordings(videos, hosts, siteConfig.hero.featuredId);
     initializeFeatured(selection.featured);
+    const search = document.querySelector('.recording-search');
+    const query = document.getElementById('recordingQuery');
+    const clear = search.querySelector('.clear-search');
+    const shortcut = search.querySelector('kbd');
+    const featuredResult = document.querySelector('.featured-result');
+    search.hidden = videos.length === 0;
+    if (navigator.platform?.startsWith('Mac')) shortcut.textContent = '⌘ K';
+    if (selection.featured) {
+        featuredResult.textContent = `Featured above · ${selection.featured.title} · ${selection.featured.event}`;
+    }
     const canFilter = selection.together.length > 0 && selection.together.length < selection.all.length;
     filters.hidden = !canFilter;
     let filter = canFilter ? 'together' : 'all';
     let expanded = false;
 
     function render() {
-        const recordings = selection[filter];
+        const term = query.value.trim();
+        const recordings = searchRecordings(selection[filter], term);
+        const featuredMatch = Boolean(term && selection.featured && searchRecordings([selection.featured], term).length);
+        featuredResult.hidden = !featuredMatch;
+        clear.hidden = !query.value;
+        shortcut.hidden = !clear.hidden;
         const visible = expanded ? recordings : recordings.slice(0, previewCount);
         grid.replaceChildren(...visible.map(video => createVideoCard(video, filter === 'all')));
         for (const button of filters.querySelectorAll('button')) {
             button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
         }
-        status.classList.toggle('visually-hidden', recordings.length > 0);
-        status.textContent = recordings.length
-            ? `Showing ${visible.length} of ${recordings.length} recordings.`
-            : selection.featured ? 'No other recordings are available.' : 'No recordings are available.';
-        toggle.hidden = recordings.length <= previewCount;
+        const matches = recordings.length + Number(featuredMatch);
+        status.classList.toggle('visually-hidden', !term && matches > 0);
+        if (term) {
+            if (matches) {
+                status.textContent = `${matches} matching ${matches === 1 ? 'recording' : 'recordings'}.`;
+            } else {
+                status.textContent = filter === 'together'
+                    ? 'No matching joint talks. Try All speakers or another search.'
+                    : 'No matching recordings. Try a different title, event or speaker.';
+            }
+        } else {
+            status.textContent = recordings.length
+                ? `Showing ${visible.length} of ${recordings.length} recordings.`
+                : selection.featured ? 'No other recordings are available.' : 'No recordings are available.';
+        }
+        const remaining = recordings.length - visible.length;
+        toggle.hidden = !expanded && remaining === 0;
         toggle.setAttribute('aria-expanded', String(expanded));
-        toggle.textContent = expanded ? 'Show fewer recordings' : `Show all ${recordings.length} recordings`;
+        toggle.textContent = expanded ? 'Show fewer recordings' : `Show ${remaining} more ${remaining === 1 ? 'recording' : 'recordings'}`;
     }
+
+    function clearQuery() {
+        query.value = '';
+        expanded = false;
+        render();
+        query.focus();
+    }
+
+    query.addEventListener('input', () => {
+        expanded = false;
+        render();
+    });
+    query.addEventListener('keydown', event => {
+        if (event.isComposing) return;
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            clearQuery();
+        } else if (event.key === 'Enter') {
+            // A default Enter action can activate the button that just received focus.
+            event.preventDefault();
+            const first = featuredResult.hidden ? grid.querySelector('button') : featuredResult;
+            first?.focus();
+        }
+    });
+    clear.addEventListener('click', clearQuery);
+    document.addEventListener('keydown', event => {
+        if (search.hidden || document.getElementById('videoModal').open || event.altKey || event.shiftKey) return;
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+            event.preventDefault();
+            query.focus({ preventScroll: true });
+            query.select();
+            document.getElementById('videos').scrollIntoView({ block: 'start' });
+        }
+    });
 
     for (const button of filters.querySelectorAll('button')) {
         button.addEventListener('click', () => {
@@ -253,17 +368,20 @@ function initializeEventsGrid(events) {
 if (typeof document !== 'undefined') {
     document.addEventListener('DOMContentLoaded', () => {
         initializeModal();
+        const videos = typeof videoConfig !== 'undefined' && Array.isArray(videoConfig) ? videoConfig : null;
         if (typeof siteConfig === 'undefined') {
+            initializeArchiveStats(null);
             document.getElementById('videoStatus').textContent = 'Watch the recordings on YouTube.';
             return;
         }
         initializeSiteContent();
-        initializeVideoGrid(typeof videoConfig === 'undefined' ? null : videoConfig);
+        initializeArchiveStats(videos, siteConfig.videos.hosts);
+        initializeVideoGrid(videos);
         initializeMeetExperts();
         initializeEventsGrid(typeof eventsConfig === 'undefined' ? [] : eventsConfig);
     });
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { selectRecordings, formatDuration, groupEvents };
+    module.exports = { selectRecordings, archiveStats, searchRecordings, formatDuration, groupEvents };
 }

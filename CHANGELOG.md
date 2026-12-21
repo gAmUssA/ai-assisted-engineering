@@ -2,6 +2,8 @@
 
 ## 2026-12-20
 
+- Restore the green terminal design with a scanline backdrop and recording lengths plotted from the catalog. Keep the featured poster in its original colors.
+- Add archive totals and keyboard search across titles, event names, speakers and demo descriptions.
 - Add four joint recordings from Devoxx Belgium, IntelliJ IDEA Conf, JNation and J-Spring 2026. Feature the Devoxx workshop and retain all prior recordings under All speakers.
 - Show event names, runtimes and speaker credits. Link to the presenters’ notes and provide keyboard playback controls and direct YouTube links.
 - Separate past events from upcoming dates and refresh the speakers’ links.

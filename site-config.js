@@ -19,7 +19,7 @@ const siteConfig = {
         primaryButton: 'Watch recording'
     },
     videos: {
-        title: 'More recordings',
+        title: 'Recordings',
         hosts: ['Viktor Gamov', 'Baruch Sadogursky'],
         previewCount: 6
     },
