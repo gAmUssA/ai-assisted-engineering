@@ -70,7 +70,7 @@
             </div>
         </section>
 
-        <aside class="container archive-stats" aria-label="Full recording archive" hidden>
+        <aside class="container archive-stats" aria-label="Full recording archive" aria-busy="true">
             <dl>
                 <div><dt>Recordings</dt><dd data-stat="total"></dd></div>
                 <div><dt>Joint talks</dt><dd data-stat="joint"></dd></div>
@@ -209,7 +209,7 @@
         </div>
     </dialog>
 
-    <noscript><style>#videoStatus { display: none; }</style></noscript>
+    <noscript><style>#videoStatus, .archive-stats { display: none; }</style></noscript>
     <script src="site-config.js"></script>
     <script src="config.js"></script>
     <script src="events-config.js"></script>

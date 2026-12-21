@@ -133,8 +133,10 @@ function createVideoCard(video, showSpeakers) {
 }
 
 function initializeArchiveStats(videos, hosts) {
-    if (!videos.length) return;
     const panel = document.querySelector('.archive-stats');
+    panel.removeAttribute('aria-busy');
+    panel.hidden = !videos?.length;
+    if (panel.hidden) return;
     const stats = archiveStats(videos, hosts);
     for (const [key, value] of Object.entries(stats)) {
         const field = panel.querySelector(`[data-stat="${key}"]`);
@@ -157,7 +159,6 @@ function initializeArchiveStats(videos, hosts) {
             plot.appendChild(bar);
         }
     }
-    panel.hidden = false;
 }
 
 function initializeVideoGrid(videos) {
@@ -172,7 +173,6 @@ function initializeVideoGrid(videos) {
 
     document.getElementById('videoFallback').hidden = true;
     const { hosts, previewCount } = siteConfig.videos;
-    initializeArchiveStats(videos, hosts);
     const selection = selectRecordings(videos, hosts, siteConfig.hero.featuredId);
     initializeFeatured(selection.featured);
     const search = document.querySelector('.recording-search');
@@ -368,12 +368,15 @@ function initializeEventsGrid(events) {
 if (typeof document !== 'undefined') {
     document.addEventListener('DOMContentLoaded', () => {
         initializeModal();
+        const videos = typeof videoConfig !== 'undefined' && Array.isArray(videoConfig) ? videoConfig : null;
         if (typeof siteConfig === 'undefined') {
+            initializeArchiveStats(null);
             document.getElementById('videoStatus').textContent = 'Watch the recordings on YouTube.';
             return;
         }
         initializeSiteContent();
-        initializeVideoGrid(typeof videoConfig === 'undefined' ? null : videoConfig);
+        initializeArchiveStats(videos, siteConfig.videos.hosts);
+        initializeVideoGrid(videos);
         initializeMeetExperts();
         initializeEventsGrid(typeof eventsConfig === 'undefined' ? [] : eventsConfig);
     });
