@@ -392,25 +392,6 @@ a:hover {
     height: 100%;
 }
 
-/* This workshop poster is ink on light paper. Invert just that engraving. */
-.hero[data-video-id="bFeRhxfqBeU"] .video-thumbnail:not(.thumbnail-unavailable) {
-    isolation: isolate;
-    background: #74ff87;
-}
-
-.hero[data-video-id="bFeRhxfqBeU"] img {
-    filter: grayscale(1) invert(1) contrast(1.28) brightness(1.35);
-    mix-blend-mode: multiply;
-}
-
-.hero .video-thumbnail::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(0deg, transparent 0 3px, rgb(0 18 5 / 14%) 3px 4px);
-    pointer-events: none;
-}
-
 .thumbnail-unavailable::before {
     content: 'Play recording';
     position: absolute;
